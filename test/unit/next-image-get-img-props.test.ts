@@ -43,6 +43,29 @@ describe('getImageProps()', () => {
   afterEach(() => {
     console.warn = originalConsoleWarn
   })
+  it('keeps blur dimensions out of img props when spreading a static import', () => {
+    const image = {
+      src: '/_next/static/media/test.abc123.png',
+      width: 100,
+      height: 200,
+      blurDataURL: 'data:image/png;base64,AAAA',
+      blurWidth: 4,
+      blurHeight: 8,
+    }
+    const { props } = getImageProps({
+      ...image,
+      alt: 'test',
+      placeholder: 'blur',
+    })
+
+    expect(props).not.toHaveProperty('blurWidth')
+    expect(props).not.toHaveProperty('blurHeight')
+    expect(props.style?.backgroundImage).toBe(
+      getImageProps({ src: image, alt: 'test', placeholder: 'blur' }).props
+        .style?.backgroundImage
+    )
+  })
+
   it('should return props in correct order', async () => {
     const { props } = getImageProps({
       alt: 'a nice desc',

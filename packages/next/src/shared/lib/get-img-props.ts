@@ -298,6 +298,8 @@ export function getImgProps(
     onLoadingComplete,
     placeholder = 'empty',
     blurDataURL,
+    blurWidth,
+    blurHeight,
     fetchPriority,
     decoding = 'async',
     layout,
@@ -306,7 +308,7 @@ export function getImgProps(
     lazyBoundary,
     lazyRoot,
     ...rest
-  }: ImageProps,
+  }: ImageProps & Pick<StaticImageData, 'blurWidth' | 'blurHeight'>,
   _state: {
     defaultLoader: ImageLoaderWithConfig
     imgConf: ImageConfig
@@ -384,8 +386,6 @@ export function getImgProps(
   let staticSrc = ''
   let widthInt = getInt(width)
   let heightInt = getInt(height)
-  let blurWidth: number | undefined
-  let blurHeight: number | undefined
   if (isStaticImport(src)) {
     const staticImageData = isStaticRequire(src) ? src.default : src
 
